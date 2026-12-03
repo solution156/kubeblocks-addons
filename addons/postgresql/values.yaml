@@ -147,3 +147,7 @@ logConfigs:
 
 ## @param clusterDomain define the kubernetes cluster domain
 clusterDomain: "cluster.local"
+
+# Preserve upstream behavior when the Talos dev profile is not used.
+backupAssets:
+  enabled: true

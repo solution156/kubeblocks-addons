@@ -1,3 +1,4 @@
+{{- if .Values.backupAssets.enabled }}
 apiVersion: dataprotection.kubeblocks.io/v1alpha1
 kind: ActionSet
 metadata:
@@ -65,3 +66,4 @@ spec:
         set -e;
         {{- .Files.Get "dataprotection/common-scripts.sh" | nindent 8 }}
         {{- .Files.Get "dataprotection/postgresql-pitr-backup.sh" | nindent 8 }}
+{{- end }}

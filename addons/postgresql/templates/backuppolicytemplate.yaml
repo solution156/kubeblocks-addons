@@ -1,3 +1,4 @@
+{{- if .Values.backupAssets.enabled }}
 apiVersion: dataprotection.kubeblocks.io/v1alpha1
 kind: BackupPolicyTemplate
 metadata:
@@ -117,3 +118,4 @@ spec:
       enabled: false
       cronExpression: "*/5 * * * *"
       retentionPeriod: 8d
+{{- end }}

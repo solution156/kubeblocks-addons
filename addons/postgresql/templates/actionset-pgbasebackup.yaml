@@ -1,3 +1,4 @@
+{{- if .Values.backupAssets.enabled }}
 apiVersion: dataprotection.kubeblocks.io/v1alpha1
 kind: ActionSet
 metadata:
@@ -36,3 +37,4 @@ spec:
       - |
         {{- .Files.Get "dataprotection/pg-basebackup-restore.sh" | nindent 8 }}
     postReady: []
+{{- end }}

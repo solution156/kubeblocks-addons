@@ -1,3 +1,4 @@
+{{- if .Values.backupAssets.enabled }}
 apiVersion: dataprotection.kubeblocks.io/v1alpha1
 kind: ActionSet
 metadata:
@@ -56,3 +57,4 @@ spec:
       - -c
       - |
         {{- .Files.Get "dataprotection/wal-g-archive-restore.sh" | nindent 8 }}
+{{- end }}
