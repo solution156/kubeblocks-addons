@@ -1,34 +1,24 @@
+annotations:
+  addon.kubeblocks.io/kubeblocks-version: '>=0.9.0'
+  addon.kubeblocks.io/model: RDBMS
+  addon.kubeblocks.io/provider: community
 apiVersion: v2
-name: postgresql
-description: A PostgreSQL (with Patroni HA) cluster definition Helm chart for Kubernetes
-
-type: application
-
-version: 1.0.2
-
-# The helm chart contains multiple kernel versions of PostgreSQL (with Patroni HA),
-# appVersion should be consistent with the highest PostgreSQL (with Patroni HA) kernel version.
-appVersion: "18.1.0"
-
-# Add a dependency to the kubeblocks definition library chart
+appVersion: 18.1.0
 dependencies:
-  - name: kblib
-    version: 0.1.0
-    repository: file://../kblib
-    alias: extra
-
+- alias: extra
+  name: kblib
+  repository: file://../kblib
+  version: 0.1.0
+description: A PostgreSQL (with Patroni HA) cluster definition Helm chart for Kubernetes
 home: https://kubeblocks.io/
 icon: https://www.postgresql.org/media/img/about/press/elephant.png
 maintainers:
-  - name: ldming
-    url: https://github.com/apecloud/kubeblocks/
-  - name: dingshun-cmss
-    url: https://github.com/dingshun-cmss
-
+- name: ldming
+  url: https://github.com/apecloud/kubeblocks/
+- name: dingshun-cmss
+  url: https://github.com/dingshun-cmss
+name: postgresql
 sources:
 - https://github.com/apecloud/kubeblocks/
-
-annotations:
-  addon.kubeblocks.io/kubeblocks-version: ">=0.9.0"
-  addon.kubeblocks.io/model: "RDBMS"
-  addon.kubeblocks.io/provider: "community"
+type: application
+version: 1.0.2
